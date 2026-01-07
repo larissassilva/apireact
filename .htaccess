@@ -1,0 +1,17 @@
+# -------------------------------------------------
+# .htaccess – garantir que o cabeçalho Authorization
+# seja passado para o ambiente PHP
+# -------------------------------------------------
+<IfModule mod_setenvif.c>
+    # Captura o cabeçalho Authorization e o coloca em
+    # $_SERVER['HTTP_AUTHORIZATION'] (ou REDIRECT_HTTP_AUTHORIZATION)
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+</IfModule>
+
+# Caso o módulo mod_setenvif não esteja habilitado,
+# ainda tentamos usar mod_rewrite como fallback.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} ^(.+)
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%1]
+</IfModule>
